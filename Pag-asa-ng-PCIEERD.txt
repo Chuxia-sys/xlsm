@@ -1,0 +1,150 @@
+You are required to build a fully automated Excel VBA-based Document Monitoring System.
+Automation is mandatory. Do NOT rely only on formulas. Use VBA macros for form submission, validation, status automation, and workflow control.
+
+SYSTEM REQUIREMENTS
+Create the following components:
+
+1. A structured Excel Table named "DocumentTracker"
+2. A VBA-driven Data Entry Form (worksheet-based, not UserForm unless necessary)
+3. VBA automation for submission, validation, clearing, and status logic
+4. Dashboard-ready structure
+5. Dropdowns sourced from reference sheets
+
+TABLE STRUCTURE
+Create an Excel Table named "DocumentTracker" with EXACT headers in this order:
+
+Document ID
+WD's
+Division
+PMIS ID
+Incoming ID
+Outgoing ID
+Subject
+Request Type
+Nature of Request
+Addressee
+Affiliation
+Attention / Through
+Date Received
+Received Via
+Date Forwarded
+Date Reverted
+Date Follow-up
+Date Approved (Physical)
+Date Approved (Email)
+Date Signed
+Signed Via
+Returned Date
+Approving Authority
+Days Elapsed
+Status
+Reverted? (Yes/No)
+Remarks
+Comments
+
+FORM REQUIREMENTS
+Create a worksheet named "Data Entry Form" with input fields mapped to the table columns.
+The form must submit data to the next empty row of the "DocumentTracker" table using VBA.
+
+DROPDOWN FIELDS (DATA VALIDATION)
+Use dropdown lists with these sources:
+
+DIVISION → from sheet "Division"
+REQUEST TYPE → from sheet "Request Type"
+NATURE OF REQUEST → from sheet "Nature of Request"
+RECEIVED VIA → Email, Physical
+APPROVING AUTHORITY → from sheet "Approving Authority"
+SIGNED VIA → Wet Signed, E-Signed
+WITH COMMENTS → Yes, No (controls visibility)
+
+VBA AUTOMATION REQUIREMENTS
+
+1. SUBMIT BUTTON MACRO
+   When user clicks "Submit":
+
+* Validate required fields (Document ID, Division, Subject, Date Received)
+* Transfer values to next available row in "DocumentTracker"
+* Format dates as dd-mmm-yyyy
+* Auto-calculate WD's
+* Auto-calculate Days Elapsed
+* Auto-set Status
+* Auto-set Reverted flag
+* Clear form after submission
+
+2. WORKING DAYS CALCULATION (WD's)
+   Use VBA to compute:
+   Working days between Date Received and Date Signed
+   If Date Signed is blank, use today's date
+   Exclude weekends
+
+3. DAYS ELAPSED CALCULATION
+   Calendar days between Date Received and Date Signed
+   If Date Signed is blank, use today's date
+
+4. STATUS AUTOMATION LOGIC
+   Rules:
+   If Date Signed is filled → Status = "APPROVED"
+   Else if Request Type = "Single" and Days Elapsed > 7 → Status = "OVERDUE"
+   Else if Request Type = "Multiple" and Days Elapsed > 20 → Status = "OVERDUE"
+   Else → Status = "PENDING"
+
+5. REVERTED FLAG
+   If Date Reverted is filled → "Yes"
+   Else → "No"
+
+6. WITH COMMENTS VBA BEHAVIOR
+   If "WITH COMMENTS" = Yes:
+
+* Show comment rows
+  If "WITH COMMENTS" = No:
+* Hide comment rows
+* Clear comment values
+
+7. FORM CLEARING
+   After submission:
+
+* Clear all input fields
+* Reset dropdowns
+* Hide comment rows
+* Return cursor to Document ID
+
+8. DATA VALIDATION
+   Prevent submission if:
+
+* Document ID is blank
+* Division is blank
+* Date Received is blank
+* Subject is blank
+
+9. TABLE INSERTION
+   Always insert into the next empty row inside the Excel Table "DocumentTracker"
+   Do NOT write outside the table
+
+10. DATE FORMATTING
+    All date fields must be formatted:
+    dd-mmm-yyyy
+
+REFERENCE SHEETS REQUIRED
+Create sheets with these names:
+Division
+Request Type
+Nature of Request
+Approving Authority
+
+These sheets supply dropdown values.
+
+NON-WORKING DAYS
+Prepare logic so future enhancement can include holiday sheet for working day calculation.
+
+FINAL OUTPUT
+Deliver:
+
+* VBA code for submit button
+* VBA code for comment toggle
+* Worksheet layout for Data Entry Form
+* Excel table named "DocumentTracker"
+* Data validation dropdowns
+* Automated status logic
+* Fully working automated document tracker
+
+Automation must be robust, error-free, and scalable to 100,000 rows.
